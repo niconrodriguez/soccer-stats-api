@@ -1,4 +1,10 @@
-import { IsString, IsNotEmpty, IsInt, IsOptional } from 'class-validator';
+import {
+  IsString,
+  IsNotEmpty,
+  IsInt,
+  IsOptional,
+  Matches,
+} from 'class-validator';
 
 import { Type } from 'class-transformer';
 

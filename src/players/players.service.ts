@@ -45,11 +45,30 @@ export class PlayersService {
     }
   }
 
-  update(id: number, updatePlayerDto: UpdatePlayerDto) {
-    return `This action updates a #${id} player`;
+  async update(id: number, info: UpdatePlayerDto) {
+    try {
+      return await this.prisma.player.update({
+        data: info,
+        where: { id },
+      });
+    } catch (error) {
+      throw new InternalServerErrorException('Error al actualizar jugador.');
+    }
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} player`;
+  async remove(id: number) {
+    try {
+      return await this.prisma.player.delete({ where: { id } });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new NotFoundException(`Jugador con ID "${id}" no encontrado`);
+      }
+      throw new InternalServerErrorException(
+        'Error al eliminar el jugador por Id',
+      );
+    }
   }
 }

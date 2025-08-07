@@ -10,34 +10,49 @@ generator client {
 
 // Este archivo es nuestra propia documentacion de nuestra BD 
 model Team {
-    id      Int      @id @default(autoincrement())
-    name    String   @unique
-    city    String?
-    players Player[] // Relación 1:N (un equipo tiene muchos jugadores)
+    id            Int      @id @default(autoincrement())
+    name          String   @unique
+    city          String?
+    players       Player[] // Relación 1:N (un equipo tiene muchos jugadores)
+    StatsBySeason Season[]
 
     @@map("teams")
 }
 
 model Player {
-    id          Int          @id @default(autoincrement())
-    namePlayer  String       @map("name_player")
-    lastname    String
-    nationality String
-    age         Int
-    position    String
-    team        Team         @relation(fields: [equipoId], references: [id])
-    equipoId    Int          @map("equipo_id")
-    statistics  Statistics[]
+    id            Int         @id @default(autoincrement())
+    name          String
+    lastname      String
+    nationality   String
+    age           Int
+    position      String
+    team          Team        @relation(fields: [teamId], references: [id])
+    teamId        Int         @map("team_id")
+    statistic     Statistics?
+    statsBySeason Season[]
 
+    @@unique([name, lastname, nationality]) // Creo un indice, pero al mismo tiempo una reestrincion.
     @@map("players")
 }
 
 model Statistics {
-    id          Int    @id @default(autoincrement())
-    goals       Int
-    assists     Int
-    gamesPlayed Int    @map("games_played")
-    season      String
-    player      Player @relation(fields: [playerId], references: [id])
+    id            Int      @id @default(autoincrement())
+    goals         Int
+    assists       Int
+    gamesPlayed   Int      @map("games_played")
+    season        Int
+    player        Player   @relation(fields: [playerId], references: [id])
+    playerId      Int      @unique
+    StatsBySeason Season[]
+}
+
+model Season {
+    id          Int        @id @default(autoincrement())
+    year        Int
+    player      Player     @relation(fields: [playerId], references: [id])
     playerId    Int
+    statistic   Statistics @relation(fields: [statisticId], references: [id])
+    statisticId Int
+    teamId      Int
+    team        Team       @relation(fields: [teamId], references: [id])
 }

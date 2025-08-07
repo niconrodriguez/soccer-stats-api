@@ -1,4 +1,3 @@
-
 import {
   ExceptionFilter,
   Catch,
@@ -10,7 +9,6 @@ import { Request, Response } from 'express';
 
 @Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {
-
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
@@ -26,8 +24,6 @@ export class GlobalExceptionFilter implements ExceptionFilter {
       ? exception.getResponse()
       : 'Error interno del servidor';
 
-      // console.log('Excepcion:', exception?.getResponse())
-
     response.status(status).json({
       Status: status,
       timestamp: new Date().toISOString(),
@@ -36,5 +32,3 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     });
   }
 }
-
-
